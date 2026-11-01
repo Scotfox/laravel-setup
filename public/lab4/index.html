@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна 4. Кешування</title>
+</head>
+<body>
+    <h2>Лабораторна 4. Кешування в PHP</h2>
+
+    <h3>Клієнтське кешування (HTTP-заголовки)</h3>
+    <ul>
+        <li><a href="client-demo.html">Сторінка з CSS і картинкою з PHP</a></li>
+        <li><a href="style.php">style.php</a> (CSS)</li>
+        <li><a href="image.php">image.php</a> (картинка, SVG)</li>
+        <li><a href="photo.php">photo.php</a> (картинка з файлу picture.png)</li>
+    </ul>
+
+    <h3>Серверне кешування у файл</h3>
+    <ul>
+        <li><a href="generate-report.php">generate-report.php</a> (звіт, перший запуск ~3 сек)</li>
+    </ul>
+
+    <h3>ерверне кешування в сесії</h3>
+    <ul>
+        <li><a href="session-cache.php">session-cache.php</a> (перший запуск ~2 сек)</li>
+    </ul>
+
+    <h3>Керування кешем</h3>
+    <ul>
+        <li><a href="clear-cache.php">Очистити кеш</a></li>
+    </ul>
+
+    <h3>Тест швидкості (JS-запит)</h3>
+    <p>Кнопки роблять запит через fetch і показують скільки він тривав.</p>
+    <button onclick="measure('generate-report.php', false)">Звіт (серверний кеш)</button>
+    <button onclick="measure('session-cache.php', false)">Кеш сесії</button>
+    <button onclick="measure('image.php', true)">Картинка (кеш браузера)</button>
+    <p id="result"></p>
+
+    <script>
+        //робить запит і показує час, useBrowserCache вказує чи дозволяти кеш браузера
+        async function measure(url, useBrowserCache) {
+            const result = document.getElementById("result");
+            result.textContent = "Завантаження " + url + "...";
+
+            const start = performance.now();
+            const options = useBrowserCache ? {} : { cache: "no-store" };
+            const response = await fetch(url, options);
+            await response.text();
+            const seconds = ((performance.now() - start) / 1000).toFixed(3);
+
+            result.textContent = url + ": " + seconds + " сек";
+        }
+    </script>
+</body>
+</html>
